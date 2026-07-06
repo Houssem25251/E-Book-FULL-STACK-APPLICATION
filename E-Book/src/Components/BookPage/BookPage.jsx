@@ -4,6 +4,7 @@ import UNFILLEDSTAR from '../../assets/UNFILLEDSTAR.png'
 import HALFFILLEDSTAR from '../../assets/HALFFILLEDSTAR.png';
 import {Header} from '../Header/Header.jsx';
 import {useParams} from 'react-router';
+import { asset, api } from '../../api.js';
 
 function reviews(rev){
     const reviews=[];
@@ -32,20 +33,20 @@ function reviews(rev){
 export function BookPage({Search,setSearch,books,booksfav,setbooksfav}){
     let {id}=useParams();
     const s=books.find(e=>e.id===parseInt(id));
-    function addfav(){
-        if(!booksfav.some((book)=>{return(book.id===s.id)})){
+    async function addfav(){
+        if(!localStorage.getItem('token')) return alert('Please log in to use this feature.');
+        if(booksfav.some((book)=>book.id===s.id)) return;
+        try{
+            await api.post(`/books/favorites/${s.id}`);
             setbooksfav([...booksfav,s]);
-            alert("Book is now added to favortie section!");
-        }
-        else{
-            alert("Book already exists in favorite section!");
-        }
+        }catch{ alert('Could not save — please log in again.'); }
     }
-    function removefav(){
-        if(booksfav.some((book)=>{return(book.id===s.id)})){
-            setbooksfav(booksfav.filter((book)=>{book.id!==s.id}));
-            alert("Book has been removed from favorite section!");
-        }
+    async function removefav(){
+        if(!localStorage.getItem('token')) return alert('Please log in to use this feature.');
+        try{
+            await api.delete(`/books/favorites/${s.id}`);
+            setbooksfav(booksfav.filter((book)=>book.id!==s.id));
+        }catch{ alert('Could not update.'); }
     }
     return(
     <div className="MainBookPage">
@@ -53,7 +54,7 @@ export function BookPage({Search,setSearch,books,booksfav,setbooksfav}){
         <div className="BookPage">
             <p className="book-title">{s.title}</p>
             <div className="BookPage-Content">
-                <img className="BookPage-Image" src={`http://localhost:3000${s.image}`}/>
+                <img className="BookPage-Image" loading="lazy" src={asset(s.image)}/>
                     <div className="sub-book-content">
                         <p className="book-author">By {s.author}</p>
                         <div className="ReviewsContainer">
@@ -61,7 +62,7 @@ export function BookPage({Search,setSearch,books,booksfav,setbooksfav}){
                         </div>
                         <p className="book-description">{s.description}</p>
                         <div className="parent-download">
-                            <a className="download" href={`http://localhost:3000${s.download}`} download>Download PDF</a>
+                            <a className="download" href={asset(s.download)} download>Download PDF</a>
                             {!booksfav.some(e=>e.id===s.id) && <a onClick={()=>{addfav();}} className="download">Add to favorites</a>}
                             {booksfav.some(e=>e.id===s.id) && <a onClick={()=>{removefav();}} className="download">Remove from favorites</a>}
                             

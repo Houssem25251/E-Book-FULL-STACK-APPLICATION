@@ -1,65 +1,15 @@
-.Favorites-Container{
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    row-gap:8px;
-    margin-top:30px;
+.Favorites-Container { padding: 24px 24px 60px; }
+.Favorites-Text {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  text-align: center;
+  margin: 0 0 22px;
 }
-
-.FavoritesBook-Container{
-    display:grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    column-gap: 40px;
-    row-gap: 40px;
-    margin-bottom:30px;
-    min-height: 250px;
-}
-
-.Favorites-Text{
-    font-size:25px;
-    color:white;
-    font-weight: bold;
-    width:100%;
-    background-color:rgba(0,0,0,0.4);
-    text-align: center;
-    padding-top:10px;
-    padding-bottom:10px;
-    margin-bottom:45px;
-}
-
-@media (max-width:414px){
-    .FavoritesBook-Container{
-        grid-template-columns: 1fr 1fr 1fr;
-    }
-}
-
-@media (max-width: 1024px){
-    .FavoritesBook-Container{
-        grid-template-columns: repeat(3, 1fr);
-        column-gap:30px;
-        row-gap:30px;
-    }
-
-    .Favorites-Text{
-        font-size:22px;
-        padding-top:8px;
-        padding-bottom:8px;
-        margin-bottom:35px;
-    }
-}
-
-@media (max-width: 768px){
-    .FavoritesBook-Container{
-        grid-template-columns: repeat(3, 1fr);
-        column-gap:20px;
-        row-gap:20px;
-    }
-
-    .Favorites-Text{
-        font-size:20px;
-        padding-top:6px;
-        padding-bottom:6px;
-        margin-bottom:25px;
-    }
+.FavoritesBook-Container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+  min-height: 120px;
 }

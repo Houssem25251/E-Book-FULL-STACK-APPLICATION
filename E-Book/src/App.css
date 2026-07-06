@@ -1,137 +1,90 @@
-.AppDiv{
-    display:flex;
-    align-items: center;
-    justify-content: center;
-    width:auto;
-    left:0;
-    right:0;
-}
-body {
-    overflow-x: hidden;
-    max-width: 100%;
-}
-.lib-icon{
-    width:200px;
-    height: 200px;
-}
+.AppDiv { width: 100%; }
 
-.Modal{
-    background-color: rgb(0,0,0,0.6);
-    position:fixed;
-    top:0;
-    left:0;
-    right:0;
-    bottom:0;
-    display:flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 2000;
-    animation: fadeIn 0.3s ease;
+/* ---- auth modal ---- */
+.Modal {
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(4px);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
 }
-.Welcome-SignUp{
-    font-family:Georgia, 'Times New Roman', Times, serif;
-    font-size:40px;
+.Box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: min(820px, 96vw);
+  max-height: 92vh;
+  display: flex;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.3s ease;
 }
-.register-text{
-    font-size:18px;
-    color:white;
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    margin-top:-1px;
+.Left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 40%, var(--accent-soft), var(--bg-2));
+  border-right: 1px solid var(--border);
+  padding: 40px;
 }
-.register-text-click{
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    transition:transform 0.3s ease;
-    display: inline-block;
-    margin-left:4px;
+.lib-icon { width: 150px; height: 150px; object-fit: contain; }
+.Welcome-SignUp { font-family: var(--serif); font-size: 2.2rem; color: var(--text); }
+.Right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 36px;
 }
-.register-text-click:hover{
-    transform:scale(1.05);
-    cursor:pointer;
+.SignUp-Input {
+  width: 100%;
+  max-width: 300px;
+  height: 46px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+  outline: none;
+  font-size: 1rem;
+  color: var(--text);
+  transition: border-color 0.2s ease;
 }
-.Left{
-    display:flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    background-color: white;
-    flex:1;
-    border-radius: 50px 0 0 50px;
+.SignUp-Input::placeholder { color: var(--dim); }
+.SignUp-Input:focus { border-color: var(--accent); }
+.SignUp-Button {
+  width: 100%;
+  max-width: 300px;
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #1a1a1a;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
-.SignUp-Button{
-    width:150px;
-    height: 45px;
-    border-radius: 50px;
-    border-style:solid;
-    border-color: rgb(255, 255, 255);
-    background-color: rgb(56,56,56);
-    color:white;
-    font-size:18px;
-    transition: all 0.3s ease;
-}
-.SignUp-Button:hover{
-    background-color: white;
-    color:rgb(56,56,56);
-    cursor:pointer;
-}
-.SignUp-Input{
-    width:280px;
-    height: 40px;
-    outline: none;
-    border-style: solid;
-    border-color: white;
-    border-radius: 50px;
-    text-align: center;
-    transition:transform 0.3s ease;
-    font-size:18px;
-    font-family: Georgia, 'Times New Roman', Times, serif;
-}
-.SignUp-Input:focus{
-    transform:scale(1.05);
-}
-.Right{
-    flex:1;
-    display:flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    row-gap: 30px;
-}
-.Box{
-    background-color: rgb(56,56,56);
-    border-radius: 50px;
-    width: 850px;
-    height: 600px;
-    display: flex;
-    flex-direction: row;
-    gap: 16px;
-    animation: slideUp 0.3s ease;
-    overflow: hidden;
-}
+.SignUp-Button:hover { background: var(--accent-2); }
+.register-text { font-size: 0.92rem; color: var(--dim); text-align: center; }
+.register-text-click { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; cursor: pointer; }
 
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
+@keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-@media (max-width:414px){
-    .AppDiv{
-        width:100%;
-    }
-}
-
-@media (max-width: 1024px){
-    .AppDiv{
-        width:100%;
-    }
-}
-
-@media (max-width: 768px){
-    .AppDiv{
-        width:100%;
-    }
+@media (max-width: 640px) {
+  .Box { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+  .Left { border-right: none; border-bottom: 1px solid var(--border); padding: 28px; }
+  .lib-icon { width: 96px; height: 96px; }
+  .Welcome-SignUp { font-size: 1.7rem; }
+  .Right { padding: 28px 24px; }
 }

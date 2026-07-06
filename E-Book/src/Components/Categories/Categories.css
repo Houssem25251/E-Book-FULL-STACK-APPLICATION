@@ -1,183 +1,62 @@
-.CatPicture{
-    width:250px;
+.CategoriesContainer { padding: 50px 24px; }
+.CatTitle {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+  margin-bottom: 28px;
 }
-.CatText{
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-size:25px;
-    position: absolute;
-    color:white;
-    width:250px;
-    text-align: center;
-    background-color: rgba(0,0,0,0.4);
-    height: 35px;
-    padding-top:3.5px;
+.MainCat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px;
 }
-.CategoryDiv{
-    position:relative;
-    display:flex;
-    align-items: center;
-    justify-content: center;
-    width:250px;
+.cat { display: none; }
+.cat.show { display: block; }
+.CategoryDiv {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
-.MainCat{
-    display:grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    column-gap: 40px;
-    row-gap: 40px;
-    height: 500px;
-    transition: all 0.5s ease;
+.CategoryDiv:hover { transform: translateY(-4px); border-color: var(--accent); }
+.CatPicture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.72);
+  transition: filter 0.2s ease;
 }
-.MainCat.show{
-    height: 865px;
+.CategoryDiv:hover .CatPicture { filter: brightness(0.55); }
+.CatText {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 14px 12px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
 }
-.CatTitle{
-    color:rgb(169,169,169);
-    font-size:50px;
-    text-align: center;
+.ButtonCat, .ButtonCat1 {
+  display: block;
+  margin: 30px auto 0;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 10px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
-.CategoriesContainer{
-    display:flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
-
-.ButtonCat,.ButtonCat1{
-    margin-top:40px;
-    width:120px;
-    height: 35px;
-    border-style:solid;
-    border-radius: 20px;
-    background-color:rgb(72,72,72);
-    color:white;
-    border-color:white ;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-size:15px;
-    transition: all 0.3s ease;
-}
-.ButtonCat:hover,.ButtonCat1:hover{
-    background-color: white;
-    color:rgb(72,72,72);
-    cursor:pointer;
-}
-.cat{
-    transition: all 1s ease;
-    opacity:0;
-}
-.cat:hover{
-    cursor:pointer;
-}
-.cat.show{
-    opacity:1;
-}
-.cat1:hover{
-    cursor:pointer;
-}
-
-
-@media (max-width: 1024px){
-    .CatPicture{
-        width:200px;
-    }
-
-    .CatText{
-        font-size:22px;
-        width:200px;
-        height:32px;
-    }
-
-    .CategoryDiv{
-        width:200px;
-    }
-
-    .MainCat{
-        grid-template-columns: repeat(3, 1fr);
-        column-gap:30px;
-        row-gap:30px;
-        height:auto;
-    }
-    .MainCat.show{
-        height: auto;
-    }
-
-    .CatTitle{
-        font-size:40px;
-    }
-
-    .ButtonCat,.ButtonCat1{
-        width:100px;
-        height:32px;
-        font-size:14px;
-    }
-}
-
-@media (max-width: 768px){
-    .CatPicture{
-        width:170px;
-    }
-
-    .B{
-        width:14px;
-        height: 16px;
-    }
-    .CatText{
-        font-size:20px;
-        width:170px;
-        height:30px;
-    }
-
-    .CategoryDiv{
-        width:170px;
-    }
-
-    .MainCat {
-        grid-template-columns: repeat(3, 1fr);
-        column-gap: 20px;
-        row-gap: 20px;
-        height: auto;
-    }
-    .MainCat.show {
-        height: auto;
-    }
-    .CatTitle{
-        font-size:35px;
-    }
-
-    .ButtonCat,.ButtonCat1{
-        width:90px;
-        height:30px;
-        font-size:13px;
-        margin-top:30px;
-        
-    }
-}
-
-@media (max-width:414px){
-    .MainCat{
-        display:grid;
-        grid-template-columns: repeat(2,1fr);
-        margin-left:10px;
-        margin-right:10px;
-        row-gap:20px;
-        column-gap: 20px;
-    }
-    .CatPicture{
-        width:150px;
-    }
-    .CatText{
-        font-size: 18px;
-        width: 150px;
-        text-align: center;
-        height: 28px;
-        
-    }
-    .CategoryDiv{
-        width:150px;
-    }
-    .ButtonCat{
-        margin-top:-40px;
-    }
-    .ButtonCat1{
-        margin-top:35px;
-    }
-}
+.ButtonCat:hover, .ButtonCat1:hover { background: var(--accent); color: #1a1a1a; }

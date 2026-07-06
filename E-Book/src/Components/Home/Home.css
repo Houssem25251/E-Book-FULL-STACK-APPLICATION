@@ -1,144 +1,43 @@
-.HomeDiv{
-    display:flex;
-    flex-direction: column;
+.HomeDiv { padding-top: 10px; }
+/* overflow:hidden fully clips the second (hidden) slide; spans the full sheet */
+.Main { overflow: hidden; padding: 0 24px; }
+.Slider { display: flex; transition: transform 0.5s ease; }
+.Main2 {
+  flex: 0 0 100%;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;   /* center the block */
+  text-align: center;    /* center the text */
+  gap: 16px;
+  padding: 44px 0;
 }
-.Main{
-    width:100%;
-    overflow:hidden;
-    display:flex;
-    justify-content: center;
+.Welcome {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.12;
 }
-.Welcome{
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size:50px;
-    color:rgb(169,169,169);
-    text-align: center;
-    margin-top:60px
+.Welcome-D, .Welcome-G { color: var(--dim); font-size: 1.08rem; max-width: 560px; }
+.ReadMore {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--accent-2);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.ReadMore{
-    text-decoration: underline;
-    margin-left:2px;
+.Div-B { display: flex; gap: 10px; justify-content: center; padding: 4px 0 34px; }
+.B {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
-.ReadMore:hover{
-    cursor:pointer;
-}
-.Welcome-D{
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size:25px;
-    color:rgb(169,169,169);
-    text-align: center;
-    margin-top:-13px;
-    line-height: 1.3;
-}
-.Welcome-G{
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size:25px;
-    color:rgb(169,169,169);
-    text-align: center;
-    margin-top:-13px;
-    line-height: 1.3;
-}
-.Main2{
-    width:100%;
-    flex-shrink: 0;
-}
-
-.Div-B{
-    display:flex;
-    align-items: center;
-    justify-content: center;
-    column-gap: 15px;
-}
-.B{
-    border-radius: 100px;
-    border-style:solid;
-    width:15px;
-    height: 15px;
-    border-color:rgb(43, 43, 43);
-    background-color: rgb(43, 43, 43);
-    transition:all ease 0.1s;
-}
-.Slider{
-    display:flex;
-    width:100%;
-    transition: transform 0.6s ease-in-out;
-    margin-top: 43px;
-}
-.B:hover{
-    background-color:white;
-    border-color:white;
-    cursor:pointer;
-}
-
-@media (max-width: 1024px){
-    .Welcome{
-        font-size:40px;
-        margin-top:80px;
-    }
-
-    .Welcome-D,
-    .Welcome-G{
-        font-size:22px;
-    }
-
-    .Slider{
-        margin-top:35px;
-    }
-
-    .Div-B{
-        column-gap:12px;
-    }
-
-    .B{
-        width:14px;
-        height:14px;
-    }
-}
-
-
-@media (max-width:768px){
-    .HomeDiv{
-        padding-top:60px;
-        margin-top:80px;
-    }
-
-    .Welcome{
-        font-size:35px;
-        margin-top:0;
-    }
-
-    .Welcome-D,
-    .Welcome-G{
-        font-size:20px;
-    }
-
-    .Slider{
-        margin-top:30px;
-    }
-
-    .Div-B{
-        column-gap:10px;
-    }
-
-    .B{
-        width:12px;
-        height:12px;
-    }
-}
-@media (max-width:414px){
-    .HomeDiv{
-        margin-top:100px;
-        width:100%;
-        margin: 100px auto 0 auto;
-    }
-    .Welcome{
-        font-size:38px;
-    }
-    .Welcome-D,.Welcome-G{
-        font-size:20px;
-    }
-    .B{
-        width:14px;
-        height: 16px;
-    }
-}
+.B:hover { background: var(--accent); transform: scale(1.2); }

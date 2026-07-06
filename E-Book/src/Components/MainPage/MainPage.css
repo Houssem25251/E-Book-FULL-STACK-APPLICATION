@@ -1,21 +1,13 @@
+/* the main content lives in a clear, centered "sheet" distinct from the page background */
 .MainPage {
-    background-color: rgb(72,72,72);
-    width: 900px;
-    height: auto;
-    margin-bottom: -10px;
-    margin-left: 20px;
-    margin-top: 20px;
+  max-width: 1040px;
+  margin: 128px auto 50px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
 }
-
-@media (max-width: 1024px) {
-    .MainPage { width: 700px; margin-left: 10px; }
-}
-
 @media (max-width: 768px) {
-    .MainPage { width: 600px;margin-left: auto;
-        margin-right: auto; }
-}
-
-@media (max-width: 414px) {
-    .MainPage { width: 414px;margin-right:-10px; margin-left:-10px;}
+  .MainPage { margin: 172px 12px 40px; border-radius: 14px; }
 }

@@ -8,7 +8,7 @@ import {useState,useEffect} from 'react';
 import {CategoryPage} from './Components/CategoryPage/CategoryPage.jsx';
 import {FilteredBooks} from './Components/FilteredBooks/FilteredBooks.jsx';
 import {CategoriesArray} from './Data/CategoriesData.jsx';
-import axios from 'axios';
+import { api } from './api.js';
 import LIBRARY from '../public/Library.png';
 
 
@@ -24,7 +24,7 @@ function MainPageApp({Search,setSearch,CategoriesArray,setbooksfav,books,booksfa
   async function handleRegsiter(){
     if(password!==confirmPassword){return setError("Passwords don't match!");};
     try{
-      const {data}=await axios.post('http://localhost:3000/api/users/register',{username,password});
+      const {data}=await api.post('/users/register',{username,password});
       setError(data.message);
     }
     catch(err){
@@ -34,9 +34,15 @@ function MainPageApp({Search,setSearch,CategoriesArray,setbooksfav,books,booksfa
 
   async function handleLogin(){
     try{
-      const {data}=await axios.post('http://localhost:3000/api/users/login',{username,password});
+      const {data}=await api.post('/users/login',{username,password});
       localStorage.setItem('token',data.token);
+      localStorage.setItem('username',username);
+      window.dispatchEvent(new Event('authchange'));
       setShowModal(false);
+      try{
+        const f=await api.get('/books/favorites'); setbooksfav(f.data);
+        const sv=await api.get('/books/saved'); setbookssaved(sv.data);
+      }catch{ /* ignore */ }
     }
     catch(err){
       setError(err.response?.data?.message);
@@ -75,7 +81,7 @@ function App(){
   const[books,setBooks]=useState([]);
     useEffect(()=>{
     const getBooks=async()=>{
-      const response = await axios.get('http://localhost:3000/api/books');
+      const response = await api.get('/books');
       setBooks(response.data);
     }
     getBooks();  
@@ -83,6 +89,12 @@ function App(){
   //Favorites and savedbooks
   const[booksfav,setbooksfav]=useState([]);
   const[bookssaved,setbookssaved]=useState([]);
+  // load the logged-in user's favorites & saved books on startup
+  useEffect(()=>{
+    if(!localStorage.getItem('token')) return;
+    api.get('/books/favorites').then(r=>setbooksfav(r.data)).catch(()=>{});
+    api.get('/books/saved').then(r=>setbookssaved(r.data)).catch(()=>{});
+  },[]);
   
   //Input data (in header)
   const[Search,setSearch]=useState("");

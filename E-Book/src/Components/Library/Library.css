@@ -1,79 +1,23 @@
-.Library-Text{
-    color:rgb(169,169,169);
-    font-size:50px;
-    text-align: center;
+.Library-Text {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  text-align: center;
+  color: var(--text);
+  padding: 40px 24px 0;
 }
-
-.SavedBooks-Container{
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    row-gap:8px;
-    margin-top:30px;
+.SavedBooks-Container { padding: 10px 24px 40px; }
+.SavedBooks-Text {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  text-align: center;
+  margin: 14px 0 22px;
 }
-
-.Books-Container{
-    display:grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr ;
-    column-gap: 40px;
-    row-gap: 40px;
-    margin-bottom:30px;
-    min-height: 250px;
-}
-
-.SavedBooks-Text{
-    font-size:25px;
-    color:white;
-    font-weight: bold;
-    width:100%;
-    background-color:rgba(0,0,0,0.4);
-    text-align: center;
-    padding-top:10px;
-    padding-bottom:10px;
-    margin-bottom:45px;
-}
-
-@media (max-width:414px){
-    .Books-Container{
-        grid-template-columns: 1fr 1fr 1fr;
-    }
-}
-
-@media (max-width: 1024px){
-    .Books-Container{
-        grid-template-columns: repeat(3, 1fr);
-        column-gap:30px;
-        row-gap:30px;
-    }
-
-    .Library-Text{
-        font-size:40px;
-    }
-
-    .SavedBooks-Text{
-        font-size:22px;
-        padding-top:8px;
-        padding-bottom:8px;
-        margin-bottom:35px;
-    }
-}
-
-@media (max-width: 768px){
-    .Books-Container{
-        grid-template-columns: repeat(3, 1fr);
-        column-gap:20px;
-        row-gap:20px;
-    }
-
-    .Library-Text{
-        font-size:35px;
-    }
-
-    .SavedBooks-Text{
-        font-size:20px;
-        padding-top:6px;
-        padding-bottom:6px;
-        margin-bottom:25px;
-    }
+.Books-Container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+  min-height: 120px;
 }
